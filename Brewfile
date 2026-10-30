@@ -5,6 +5,7 @@
 
 tap "asmvik/formulae", trusted: true
 tap "bjarneo/cliamp"
+tap "d12frosted/emacs-plus"
 tap "dimentium/autoraise", trusted: true
 tap "felixkratz/formulae", "https://github.com/FelixKratz/homebrew-formulae", trusted: true
 tap "gromgit/fuse"
@@ -158,8 +159,8 @@ cask "bitwarden"
 cask "brave-browser"
 # App to build and share containerised applications and microservices
 cask "docker-desktop"
-# GNU Emacs text editor
-cask "emacs-app"
+# GNU Emacs with macOS integration (app launches work with Hyprspace)
+cask "d12frosted/emacs-plus/emacs-plus-app"
 cask "font-hack-nerd-font"
 cask "font-jetbrains-mono-nerd-font"
 cask "font-sf-mono"

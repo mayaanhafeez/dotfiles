@@ -205,7 +205,12 @@ herdr integration install claude
 herdr integration install opencode
 ```
 
-Doom Emacs (Emacs.app comes from the Brewfile's `emacs-app` cask; the config is `config/doom`):
+Doom Emacs (Emacs.app comes from the Brewfile's `d12frosted/emacs-plus/emacs-plus-app` cask; the config is `config/doom`):
+
+Use Emacs Plus, not the `emacs-app` cask from emacsformacosx.com. On this machine,
+the latter's app launch reported PID `-1` through NSWorkspace, making its windows
+invisible to Hyprspace even after a clean reinstall. Emacs Plus fixed app registration
+and window detection (2026-10-21). The terminal `emacs` command comes from the same cask.
 
 ```sh
 git clone --depth 1 https://github.com/doomemacs/doomemacs ~/.config/emacs
