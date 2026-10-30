@@ -31,7 +31,7 @@ inner.vertical = 17
 outer.left = 17
 outer.right = 17
 outer.bottom = 17
-outer.top = [{ monitor."built-in" = 17 }, { monitor."main" = 47 }, 47]
+outer.top = [{ monitor."built-in" = 17 }, { monitor."main" = 47 }, 44]
 
 # Applied when a workspace has exactly one tiled window: edge-to-edge fill,
 # with the top sitting flush under sketchybar (bar clearance only, no extra gap).
