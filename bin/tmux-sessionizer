@@ -1,10 +1,19 @@
 #!/usr/bin/env bash
 # Based on ThePrimeagen's tmux-sessionizer: one tmux session per project dir.
 
+list_projects() {
+    find ~/personal ~/work ~/university -mindepth 1 -maxdepth 2 -type d 2>/dev/null || true
+}
+
+if [[ $# -eq 1 && $1 == --list ]]; then
+    list_projects
+    exit
+fi
+
 if [[ $# -eq 1 ]]; then
     selected=$1
 else
-    selected=$(find ~/personal ~/work ~/university -mindepth 1 -maxdepth 2 -type d 2>/dev/null | fzf)
+    selected=$(list_projects | fzf)
 fi
 
 if [[ -z $selected ]]; then

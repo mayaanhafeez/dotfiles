@@ -18,7 +18,7 @@ after-startup-command = [
 ]
 
 exec-on-workspace-change = ['/bin/bash', '-c', 'workspace="$AEROSPACE_FOCUSED_WORKSPACE"; sketchybar --trigger hyprspace_workspace_change FOCUSED_WORKSPACE="$workspace"; (sleep 0.05; focused="$(hyprspace list-workspaces --focused)"; [ -z "$focused" ] || [ "$focused" = "$workspace" ] || sketchybar --trigger hyprspace_workspace_change FOCUSED_WORKSPACE="$focused") &']
-persistent-workspaces = ['1','2','3','4','5']
+persistent-workspaces = []
 
 # Mouse follows focus is NOT set globally via on-focus-changed, because that also
 # fires on workspace switches. Instead move-mouse is attached to the directional
@@ -31,19 +31,19 @@ inner.vertical = 17
 outer.left = 17
 outer.right = 17
 outer.bottom = 17
-outer.top = [{ monitor."built-in" = 17 }, { monitor."main" = 47 }, 44]
+outer.top = [{ monitor."built-in" = 17 }, { monitor."main" = 47 }, 47]
 
 # Applied when a workspace has exactly one tiled window: edge-to-edge fill,
 # with the top sitting flush under sketchybar (bar clearance only, no extra gap).
 # Values = [gaps] top minus the standard 20px gap, i.e. the pure sketchybar clearance.
 
-# [single-window-gaps]
-# inner.vertical = 14
-# inner.horizontal = 14
-# outer.left = 14
-# outer.right = 14
-# outer.bottom = 14
-# outer.top = [{ monitor."built-in" = 14 }, { monitor."main" = 44 }, 44]
+[single-window-gaps]
+inner.vertical = 10
+inner.horizontal = 10
+outer.left = 10
+outer.right = 10
+outer.bottom = 10
+outer.top = [{ monitor."built-in" = 10 }, { monitor."main" = 47 }, 47]
 # ---------- MAIN KEY BINDINGS -----------
 
 [animations]
@@ -142,9 +142,6 @@ run = ["layout floating"]
 if.app-id = "com.apple.Terminal"
 run = ["layout floating"]
 
-[[on-window-detected]]
-if.app-id = "net.kovidgoyal.kitty"
-run = ["layout floating"]
 
 [[on-window-detected]]
 if.app-id = 'com.mitchellh.ghostty'
@@ -164,3 +161,9 @@ run = 'layout floating'
 [[on-window-detected]]
 if.app-id = "org.love2d.love"
 run = ["layout floating"]
+
+# Rex draws its own title bar (fullscreen button reports disabled), so the
+# dialog heuristic floats it. Force tiling.
+[[on-window-detected]]
+if.app-id = 'com.superlogical.rex'
+run = 'layout tiling'

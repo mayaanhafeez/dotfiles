@@ -13,6 +13,18 @@
       ],
       "enabled": true,
       "timeout": 30000
+    },
+    "servers": {
+      "browse": {
+        "type": "local",
+        "command": [
+          "/Users/ayaanhafeez/.local/bin/browse",
+          "mcp"
+        ],
+        "environment": {
+          "OPENCODE_BROWSER_RUNTIME": "auto-update"
+        }
+      }
     }
   }
 }

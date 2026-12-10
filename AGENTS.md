@@ -26,6 +26,7 @@ Work top to bottom. Each step is safe to re-run.
 | `config/kitsune` | Kitsune launcher config, plugins, colour schemes | `~/.config/kitsune` |
 | `config/mise` | mise global tools: claude, codex, opencode (all `latest`) | `~/.config/mise` |
 | `config/opencode` | opencode config, plugins, themes | `~/.config/opencode` |
+| `config/rex` | Rex shortcuts, theme, and [rex-sessionizer](https://github.com/haxybaxy/rex-sessionizer) submodule | `~/.config/rex` |
 | `config/skhd` | skhd hotkeys (`skhdrc`) | `~/.config/skhd` |
 | `config/zsh` | `.zshrc` and `.zprofile` (zsh reads them via `ZDOTDIR`) | `~/.config/zsh` |
 | `config/nvim` | **submodule** → [nvim-config](https://github.com/mayaanhafeez/nvim-config) | `~/.config/nvim` |
@@ -35,7 +36,7 @@ Work top to bottom. Each step is safe to re-run.
 | `agent-sudo-mac/` | **submodule** → [agent-sudo-mac](https://github.com/mayaanhafeez/agent-sudo-mac), sudo for agents (Touch ID + GUI fallback) | installs into `~/.local/bin` |
 | `wallpapers/` | **submodule** → [wallpapers](https://github.com/mayaanhafeez/wallpapers), one folder per theme (~400 MB) | `~/Pictures/wallpapers` |
 | `home/zshenv` | the only zsh file left in `$HOME`; sets `ZDOTDIR=~/.config/zsh` | `~/.zshenv` |
-| `bin/tmux-sessionizer` | fzf-pick a dir in `~/personal`, `~/work` or `~/university` → one tmux session per project. Ctrl-F in zsh, `prefix f` in tmux | `~/.local/bin/tmux-sessionizer` |
+| `bin/tmux-sessionizer` | fzf-pick a dir in `~/personal`, `~/work` or `~/university`. Ctrl-F in zsh outside Rex, `prefix f` in tmux. Rex handles Ctrl-F itself with the same project list. | `~/.local/bin/tmux-sessionizer` |
 | `Brewfile` | every Homebrew tap, formula, cask, plus cargo/go/npm globals | — |
 | `link.sh` | creates every symlink above; backs up anything in the way | — |
 | `macos.sh` | Dock, menu bar, keyboard, trackpad, Finder, window-tiling settings | — |
@@ -71,7 +72,7 @@ The wallpapers submodule is ~400 MB. To skip it at first, clone without
 ```sh
 git clone https://github.com/mayaanhafeez/dotfiles.git ~/dotfiles
 cd ~/dotfiles
-git submodule update --init config/nvim config/sketchybar config/tmux set-theme agent-sudo-mac
+git submodule update --init config/nvim config/rex/rex-sessionizer config/sketchybar config/tmux set-theme agent-sudo-mac
 # later: git submodule update --init wallpapers
 ```
 

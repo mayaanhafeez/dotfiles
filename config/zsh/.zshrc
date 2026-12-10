@@ -166,8 +166,12 @@ eval "$(zoxide init zsh --cmd cd)"
 # ---------- fzf ----------
 # Key bindings (Ctrl-R history, Ctrl-T files, Alt-C cd) + **<TAB> completion
 source <(fzf --zsh)
-# Ctrl-F: tmux-sessionizer (pick a project in ~/personal, ~/work, ~/university)
-bindkey -s ^f "tmux-sessionizer\n"
+# Rex handles Ctrl-F in the app; other terminals use tmux-sessionizer.
+if [[ -n ${REX_BLOCK:-} ]]; then
+    bindkey '^F' forward-char
+else
+    bindkey -s '^F' "tmux-sessionizer\n"
+fi
 # mise shims: exported in .zprofile so non-interactive login shells get it.
 # This guard covers a bare non-login `zsh`, which skips .zprofile.
 [[ ":$PATH:" == *":$HOME/.local/share/mise/shims:"* ]] || export PATH="$HOME/.local/share/mise/shims:$PATH"

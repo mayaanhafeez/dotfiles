@@ -1,6 +1,7 @@
 {
   "theme": {
-    "name": "system"
+    "name": "system",
+    "mode": "system"
   },
   "diffs": {
     "wrap": "word"

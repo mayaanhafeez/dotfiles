@@ -16,3 +16,6 @@
 [submodule "wallpapers"]
 	path = wallpapers
 	url = https://github.com/mayaanhafeez/wallpapers.git
+[submodule "config/rex/rex-sessionizer"]
+	path = config/rex/rex-sessionizer
+	url = https://github.com/haxybaxy/rex-sessionizer
