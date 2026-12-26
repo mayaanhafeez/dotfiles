@@ -359,6 +359,7 @@ Then ask the user to press a few hotkeys: `alt+return` (Ghostty), `alt+ctrl+spac
 | Target | What it changes |
 |---|---|
 | Ghostty | `theme =` line in `config/ghostty/config.ghostty`; reloads via SIGUSR2. Custom themes are copied into `config/ghostty/themes/`. |
+| Rex | Imports and selects the same Ghostty palette. Rex must be open with **Settings → General → Remote Control** enabled. |
 | tmux | writes `~/.config/tmux/tmux-theme.conf` (ANSI palette, so it's the same for every theme) and re-sources it |
 | herdr | `[theme] name` in `config/herdr/config.toml`; `herdr server reload-config` |
 | nvim | `local FALLBACK = "..."` in `config/nvim/lua/plugins/theme.lua`; live nvim instances switch via RPC |
