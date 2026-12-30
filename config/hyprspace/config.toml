@@ -18,7 +18,7 @@ after-startup-command = [
 ]
 
 exec-on-workspace-change = ['/bin/bash', '-c', 'workspace="$AEROSPACE_FOCUSED_WORKSPACE"; sketchybar --trigger hyprspace_workspace_change FOCUSED_WORKSPACE="$workspace"; (sleep 0.05; focused="$(hyprspace list-workspaces --focused)"; [ -z "$focused" ] || [ "$focused" = "$workspace" ] || sketchybar --trigger hyprspace_workspace_change FOCUSED_WORKSPACE="$focused") &']
-persistent-workspaces = []
+persistent-workspaces = ["1","2","3","4"]
 
 # Mouse follows focus is NOT set globally via on-focus-changed, because that also
 # fires on workspace switches. Instead move-mouse is attached to the directional

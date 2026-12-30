@@ -1,6 +1,6 @@
 # dotfiles
 
-My macOS dev setup: Hyprspace (tiling WM), SketchyBar, JankyBorders, skhd, Karabiner,
+My macOS dev setup: OmniWM (tiling WM, bar and borders), SketchyBar, skhd, Karabiner,
 Ghostty, tmux, Neovim, zsh, and `set-theme`, which re-themes all of it in one command.
 
 ```sh

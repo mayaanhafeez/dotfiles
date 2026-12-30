@@ -1,0 +1,55 @@
+#!/bin/bash
+# Click actions for the pills bar.  usage: bar-action <action> [key]
+# With "key" (a keyboard shortcut) panels open near the right edge instead of under the mouse.
+sb="$HOME/.config/sketchybar"
+export CONFIG_DIR="$sb" PATH="/opt/homebrew/bin:$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+ts=/usr/local/bin/tailscale
+
+panel() { # panel <name> <extra flags...>
+  local name="$1"; shift
+  if pgrep -x "${name}_panel" >/dev/null; then pkill -x "${name}_panel"; return; fi
+  pkill -x '(wifi_panel|agents_panel|calendar_panel|tailscale_panel)'
+  local palette hex width=340 radius=5 id x
+  palette="$sb/themes/$(tr -d '[:space:]' <"$HOME/.config/theme" | tr - _).lua"
+  [ -f "$palette" ] || palette="$sb/themes/rose_pine.lua"
+  hex() { lua - "$palette" "$1" <<<'local v = dofile(arg[1])[arg[2]]; if v then io.write(string.format("%06x", v % 0x1000000)) end'; }
+  # Display under the mouse, and the panel's top-right corner relative to it.
+  read -r id x < <(osascript -l JavaScript - "$width" "$mode" <<'JS'
+function run([width, mode]) {
+  ObjC.import("AppKit");
+  const m = $.NSEvent.mouseLocation, screens = $.NSScreen.screens;
+  let s = screens.objectAtIndex(0);
+  for (let i = 0; i < screens.count; i++) {
+    const f = screens.objectAtIndex(i).frame;
+    if (m.x >= f.origin.x && m.x < f.origin.x + f.size.width && m.y >= f.origin.y && m.y <= f.origin.y + f.size.height)
+      s = screens.objectAtIndex(i);
+  }
+  const f = s.frame, id = ObjC.unwrap(s.deviceDescription.objectForKey("NSScreenNumber"));
+  const x = mode === "key" ? f.size.width - 400 : m.x - f.origin.x + width / 2;
+  return id + " " + Math.min(x, f.size.width - 5);
+}
+JS
+  )
+  nohup "$sb/helpers/${name}_panel/bin/${name}_panel" "$@" \
+    --foreground "0xff$(hex text)" --background "0xd9$(hex base)" --accent "0xff$(hex foam)" \
+    --urgent "0xff$(hex red)" --muted "0xff$(hex subtle)" --border "0xff$(hex muted)" \
+    --font "JetBrainsMono Nerd Font" --radius $radius --width $width \
+    --display-id "$id" --anchor-x "$x" --anchor-y 46 >/dev/null 2>&1 </dev/null &
+}
+
+mode="${2:-click}"
+case "$1" in
+  agents) panel agents --helpers "$sb/helpers" --assets "$sb/assets" --provider claude ;;
+  tailscale) panel tailscale --tailscale "$ts" ;;
+  tailscale-toggle)
+    case $("$ts" status --json --peers=false 2>/dev/null | jq -r .BackendState 2>/dev/null) in
+      Running) "$ts" down ;;
+      Stopped) "$ts" up ;;
+      *) open -a Tailscale ;;
+    esac ;;
+  coffee) "$sb/helpers/amphetamine.sh" toggle ;;
+  coffee-menu) "$sb/helpers/amphetamine.sh" menu ;;
+  btop | htop) nohup "$sb/helpers/btop_launch.command" "$1" >/dev/null 2>&1 </dev/null & ;;
+  sound-settings) open 'x-apple.systempreferences:com.apple.Sound-Settings.extension' ;;
+  *) echo "unknown action: $1" >&2; exit 2 ;;
+esac

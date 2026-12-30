@@ -6,18 +6,18 @@ alt + shift - s : open -a "Slack (Elev8AI)"
 alt + shift - o : open -a "Notion"
 alt + shift - e : open -a "Spark Desktop"
 alt + shift - f : open -a "Finder"
-alt + shift - m : open -a "Spotify"
+alt + shift - m : open -a "Amperfy"
 alt + shift - b : $HOME/personal/move_to_safari/move_to_safari.sh
 
 # sketchybar panels — same paths a click takes, so the popups open focused and
 # ready for the arrow keys (see ~/.config/sketchybar, §4.6 of its SKILLS.md).
 alt + shift + ctrl - s : sketchybar --reload
-alt + ctrl - w : /opt/homebrew/bin/sketchybar --trigger wifi_popup_toggle
-alt + ctrl - v : /opt/homebrew/bin/sketchybar --trigger volume_popup_toggle
-alt + ctrl - a : /opt/homebrew/bin/sketchybar --trigger agents_popup_toggle
-alt + ctrl - t : /opt/homebrew/bin/sketchybar --trigger btop_launch
-alt + ctrl - p : /opt/homebrew/bin/sketchybar --trigger battery_popup_toggle
-alt + ctrl - b : /opt/homebrew/bin/sketchybar --trigger bluetooth_settings
+alt + ctrl - w : $HOME/.config/omniwm/bin/bar-popup wifi
+alt + ctrl - v : $HOME/.config/omniwm/bin/bar-popup volume
+alt + ctrl - a : $HOME/.config/omniwm/bin/bar-popup agents
+alt + ctrl - t : $HOME/.config/omniwm/bin/bar-popup btop
+alt + ctrl - p : $HOME/.config/omniwm/bin/bar-popup battery
+alt + ctrl - b : $HOME/.config/omniwm/bin/bar-popup bluetooth
 alt + ctrl - space : $HOME/personal/wallpaper-overlay/wallpaper-pick
 
 # screenshot — select area, copy to clipboard (like cmd+ctrl+shift+4)

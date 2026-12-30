@@ -22,6 +22,7 @@ Work top to bottom. Each step is safe to re-run.
 | `config/git` | git config (`config`, `personal`, `work`, `ignore`) | `~/.config/git` |
 | `config/herdr` | herdr `config.toml` (runtime state is gitignored) | `~/.config/herdr` |
 | `config/hyprspace` | Hyprspace (tiling WM) `config.toml` | `~/.config/hyprspace` |
+| `config/omniwm` | [OmniWM](https://github.com/OmniNull/OmniWM), the active tiling WM (replaced Hyprspace; not in the Brewfile). Also draws the window borders and the bar (`shell/pills`), which reads themes, panels and scripts from `config/sketchybar`. `bin/bar-switch omniwm\|sketchybar` flips bars | `~/.config/omniwm` |
 | `config/karabiner` | Karabiner-Elements `karabiner.json` | `~/.config/karabiner` |
 | `config/kitsune` | Kitsune launcher config, plugins, colour schemes | `~/.config/kitsune` |
 | `config/mise` | mise global tools: claude, codex, opencode (all `latest`) | `~/.config/mise` |

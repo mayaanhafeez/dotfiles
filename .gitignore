@@ -24,6 +24,13 @@ config/herdr/.plugins.lock
 # hyprspace regenerates its reference docs
 config/hyprspace/docs/
 
+# OmniWM regenerates its bundled style and type definitions; the pills theme is
+# generated from the active sketchybar theme by config/omniwm/bin/bar-status
+config/omniwm/*.d.luau
+config/omniwm/shell/*.d.luau
+config/omniwm/shell/default/
+config/omniwm/shell/pills/themes/current.luau
+
 # Karabiner snapshots karabiner.json on every change
 config/karabiner/automatic_backups/
 

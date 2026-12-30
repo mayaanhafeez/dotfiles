@@ -23,6 +23,7 @@
        workspaces
 
        :editor
+       (evil +everywhere) ; vim keybindings, everywhere
        file-templates
        fold
        snippets

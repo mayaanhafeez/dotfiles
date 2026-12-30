@@ -1,0 +1,23 @@
+#!/bin/bash
+# bar-switch omniwm | sketchybar   Show one bar and stop the other. Safe to flip back and forth.
+export PATH="/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+settings="$HOME/.config/omniwm/settings.luau"
+set_bar() { # flips workspaceBar.enabled and the top gaps (SketchyBar is 10pt taller)
+  /usr/bin/python3 -I - "$settings" "$1" <<'PY'
+import re, sys
+path, value = sys.argv[1:]
+text = open(path).read()
+new, n = re.subn(r'(?ms)(^    workspaceBar = \{\n(?:(?!^    \}).)*?^        enabled = )(?:true|false)', r'\g<1>' + value, text)
+if n != 1: sys.exit("couldn't find workspaceBar.enabled in " + path)
+top, laptop = ("37", "44.5") if value == "true" else ("47", "54.5")
+new, n = re.subn(r'(?ms)(^    gaps = \{\n.*?^            top = )[\d.]+', r'\g<1>' + top, new, count=1)
+new, m = re.subn(r'(monitorName = "Built-in Retina Display",\n\s+outerGapTop = )[\d.]+', r'\g<1>' + laptop, new)
+if n != 1 or m != 1: sys.exit("couldn't find the top gaps in " + path)
+if new != text: open(path, "w").write(new)
+PY
+}
+case "$1" in
+  omniwm) set_bar true && brew services stop sketchybar ;;
+  sketchybar) set_bar false && brew services start sketchybar ;;
+  *) echo "usage: bar-switch omniwm|sketchybar" >&2; exit 2 ;;
+esac

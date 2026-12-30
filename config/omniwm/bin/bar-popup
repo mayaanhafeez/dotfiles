@@ -1,0 +1,17 @@
+#!/bin/bash
+# Popup shortcuts from skhd, sent to whichever bar is running.
+export PATH="/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+if pgrep -x sketchybar >/dev/null; then
+  case "$1" in
+    btop) exec sketchybar --trigger btop_launch ;;
+    bluetooth) exec sketchybar --trigger bluetooth_settings ;;
+    *) exec sketchybar --trigger "$1_popup_toggle" ;;
+  esac
+fi
+case "$1" in
+  volume) exec omniwmctl shell toggle pop-volume ;;
+  wifi) exec omniwmctl shell toggle pop-wifi ;;
+  battery) exec omniwmctl shell toggle pop-battery ;;
+  bluetooth) exec open 'x-apple.systempreferences:com.apple.BluetoothSettings' ;;
+  *) exec "$HOME/.config/omniwm/bin/bar-action" "$1" key ;;
+esac

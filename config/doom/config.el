@@ -9,7 +9,7 @@
 ;; This external theme does not register its directory automatically.
 (when-let* ((theme-file (locate-library "doom-rose-pine-theme")))
   (add-to-list 'custom-theme-load-path (file-name-directory theme-file)))
-(setq doom-theme 'doom-rose-pine)
+(setq doom-theme 'doom-one)
 
 (setq display-line-numbers-type t)
 
